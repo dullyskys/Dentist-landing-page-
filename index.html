@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Dully Dental Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f9fb;
+    color: #333;
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.hero {
+  background-image: url('https://i.postimg.cc/d03VdrMG/Navy_Blue_Modern_Dental_Clinic_Facebook_Post_20251118_133324_0000.png);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+
+/* Soft overlay so text stays clear */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.35); /* You can adjust: 0.2 lighter, 0.5 darker */
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  padding: 20px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+    border-radius: 10px;
+}
+
+.hero h1, .hero p, .hero .cta-btn {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+}
+
+/* Hero CTA Button */
+.hero .cta-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 16px 32px;
+    font-size: 18px;
+    background: #27AE60;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.hero .cta-btn:hover {
+    background: #229954;
+    transform: translateY(-3px);
+}
+
+/* Sections */
+section {
+    background-color: #fff;
+    padding: 30px 20px;
+    margin: 30px 0;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h2 {
+    color: #117A65;
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+}
+
+ul li::before {
+    content: "✔";
+    color: #27AE60;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+img.section-image {
+    width: 100%;
+    border-radius: 10px;
+    margin: 20px 0;
+    transition: transform 0.3s ease;
+}
+
+img.section-image:hover {
+    transform: scale(1.05);
+}
+
+/* Testimonial */
+blockquote {
+    font-style: italic;
+    color: #555;
+    border-left: 5px solid #2E86C1;
+    padding-left: 20px;
+    background-color: #eaf2f8;
+    border-radius: 8px;
+}
+
+/* Booking Form */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form input, form textarea {
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+form button {
+    margin-top: 12px;
+    padding: 16px 32px;
+    font-size: 18px;
+    background: #27AE60;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+form button:hover {
+    background: #229954;
+    transform: translateY(-3px);
+}
+
+/* Google Map */
+.map-container {
+    width: 100%;
+    height: 300px;
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Before & After Slider */
+.slider {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    box-sizing: border-box;
+}
+
+.slider img {
+    width: 100%;
+    display: block;
+}
+
+/* Slider Navigation */
+.slider-nav {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.slider-nav button {
+    padding: 8px 12px;
+    margin: 0 5px;
+    border: none;
+    background: #27AE60;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.slider-nav button.active {
+    background: #229954
+}
+
+
+/* Soft overlay so text stays clear */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.35); /* You can adjust: 0.2 lighter, 0.5 darker */
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  padding: 20px;
+}
+
+.hero-content {
+  background: rgba(255, 255, 255, 0.6);
+  padding: 25px;
+  border-radius: 10px;
+  max-width: 500px;
+  text-align: center;
+  backdrop-filter: blur(5px);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .hero { padding: 80px 15px; }
+    h2 { font-size: 22px; }
+    .hero .cta-btn, button { width: 100%; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Your Smile Deserves the Best Care</h1>
+    <p>Modern dentistry with comfort, precision, and personalized care — because your smile matters.</p>
+    <a href="#booking" class="cta-btn">Book Appointment</a>
+  </div>
+</section>
+
+<!-- Benefits Section -->
+<section>
+    <h2>Why Choose Dr. Dully?</h2>
+
+    <!-- Before & After Slider -->
+    <div class="slider">
+        <div class="slides">
+            <div class="slide"><img src="https://i.postimg.cc/mrkgMCxC/Blue_And_Grey_Modern_Dental_Care_Facebook_Post_20251118_132642_0000.png" alt="Before"></div>
+            <div class="slide"><img src="https://i.postimg.cc/d03VdrMG/Navy_Blue_Modern_Dental_Clinic_Facebook_Post_20251118_133324_0000.png" alt="After"></div>
+        </div>
+    </div>
+    <div class="slider-nav">
+        <button class="active" data-index="0">1</button>
+        <button data-index="1">2</button>
+    </div>
+
+    <ul>
+        <li>Relief from pain, cavities, and sensitivity</li>
+        <li>Expert care from an experienced and caring dentist</li>
+        <li>Affordable treatment plans — no hidden fees</li>
+        <li>Safe, modern equipment for effective treatment</li>
+    </ul>
+</section>
+
+<!-- Testimonial Section -->
+<section>
+    <h2>Patient Success Story</h2>
+    <blockquote>"I couldn’t eat anything without pain. After visiting Dr. Dully, everything changed — I can chew comfortably and smile confidently again!"</blockquote>
+</section>
+
+<!-- Booking Section -->
+<section id="booking">
+    <h2>Book Your Appointment</h2>
+    <p>Don’t wait for your dental problems to worsen. Fill the form below or call/WhatsApp us now!</p>
+    
+    <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <textarea placeholder="Your Message / Request" rows="3"></textarea>
+        <button type="submit">Book Now</button>
+    </form>
+
+    <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.123456789!2d36.8219!3d-1.2921!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f1234567890%3A0xabcdef1234567890!2sYour%20Clinic%20Address!5e0!3m2!1sen!2ske!4v1600000000000!5m2!1sen!2ske" 
+        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <p style="margin-top: 10px;">📍 Location: Insert Address Here</p>
+</section>
+
+</div>
+
+<script>
+// Scroll Animation
+const sections = document.querySelectorAll('section');
+const options = { threshold: 0.1 };
+const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, options);
+sections.forEach(section => observer.observe(section));
+
+// Slider Script
+const slides = document.querySelector('.slides');
+const slideButtons = document.querySelectorAll('.slider-nav button');
+
+slideButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const index = btn.getAttribute('data-index');
+        slides.style.transform = `translateX(-${index * 100}%)`;
+        slideButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    });
+});
+</script>
+
+</body>
+</html>
